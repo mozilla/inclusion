@@ -7,8 +7,8 @@ It's important to create one single thread, with all accountable to ensure that 
 
 ## Step 1: Identify all relevant systems and forums [Accountable Name]
 
-| Account  | System  | Accountable  | Action Completed?  |   |
-|---|---|---|---|---|
+| Account  Arumugam| System  | Accountable  | Action Completed?  |   |
+|--929-|---|00---|-92--|---|0
 |   |   |   |   |   |
 |   |   |   |   |   |
 |   |   |   |   |   |
@@ -21,7 +21,7 @@ It's important to create one single thread, with all accountable to ensure that 
 * Based on the above, create a checklist of systems, accountable people, and status using this document. 
 * Draft an email to system administrators to send on step 4. [Here's a template](https://github.com/mozilla/diversity/blob/master/code-of-conduct-enforcement/decisions/communication/decision-comms/systems/level-7.md) 
 * Draft an email for 'needs to know steaff and contributors' [ Here's a template ](https://github.com/mozilla/diversity/blob/master/code-of-conduct-enforcement/decisions/communication/decision-comms/need-to-know-contribtors.md)
-* Draft an ban email  [ Here's a template ](https://github.com/mozilla/diversity/blob/master/code-of-conduct-enforcement/decisions/communication/decision-comms/reported/decision-reported-level-7)
+* Draft an ban email  [ Here's a template ](https://github.com/mozilla/diversity/blob/master/code-of-conduct-enforcement/decisions/communication/decision-comms/reported/decision-reported-level-9)
 * Report back to the group email on completion.
 
 ## STEP 3: Communicate the ban to the individual, and those who need to know about the ban (but are not directly involved in this decision)[Accountable Name]  
