@@ -1,0 +1,140 @@
+# 🧪 GitHub Actions Workflow for Jekyll with Docker
+
+This guide provides a ready‑to‑use GitHub Actions workflow that builds a Jekyll site inside a Docker container. The workflow can be extended to deploy the generated site to GitHub Pages or any other hosting service.
+
+## 📁 File Location
+
+Save the following as `.github/workflows/jekyll-docker.yml` in your repository.
+
+## 📄 `jekyll-docker.yml`
+
+```yaml
+name: Jekyll site CI (Docker)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Build the Jekyll site in a Docker container
+      run: |
+        docker run --rm \
+          --volume="${{ github.workspace }}:/srv/jekyll" \
+          --user $(id -u):$(id -g) \
+          jekyll/jekyll:latest \
+          jekyll build
+
+    - name: Upload build artifacts (optional)
+      uses: actions/upload-artifact@v4
+      with:
+        name: site
+        path: _site
+```
+
+### What this workflow does
+
+- Triggers on pushes and pull requests to `main` or `master`.
+- Checks out your code.
+- Runs the official `jekyll/jekyll` Docker image, mounting your repository to `/srv/jekyll` inside the container, and executes `jekyll build`.
+- The generated site is placed in the `_site` folder.
+- Optionally, the `_site` folder is uploaded as an artifact so you can download it later (useful for inspection or manual deployment).
+
+## 🚀 Deploying to GitHub Pages
+
+If you want to automatically deploy the built site to GitHub Pages, add a deployment step. Here’s an extended workflow that publishes to the `gh-pages` branch:
+
+```yaml
+name: Jekyll site CI (Docker) with GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Build with Jekyll (Docker)
+      run: |
+        docker run --rm \
+          --volume="${{ github.workspace }}:/srv/jekyll" \
+          --user $(id -u):$(id -g) \
+          jekyll/jekyll:latest \
+          jekyll build
+
+    - name: Deploy to GitHub Pages
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./_site
+```
+
+> **Note:** This uses the popular `peaceiris/actions-gh-pages` action. Make sure your repository has GitHub Pages enabled and configured to deploy from the `gh-pages` branch.
+
+## 🐳 Using a custom Dockerfile
+
+If you need additional dependencies or a custom Jekyll image, you can build your own Docker image as part of the workflow. Example:
+
+```yaml
+    - name: Build custom Docker image
+      run: docker build -t my-jekyll -f Dockerfile .
+
+    - name: Build site using custom image
+      run: |
+        docker run --rm \
+          --volume="${{ github.workspace }}:/srv/jekyll" \
+          --user $(id -u):$(id -g) \
+          my-jekyll \
+          jekyll build
+```
+
+## 🧪 Testing with different Jekyll versions
+
+You can specify a version tag for the Jekyll image, e.g. `jekyll/jekyll:3.8` or `jekyll/jekyll:4.2`. Use the `latest` tag with caution.
+
+## 📦 Caching Bundler gems (optional)
+
+To speed up builds, you can cache the gems installed by Bundler. Add a step before the Docker run:
+
+```yaml
+    - name: Cache Bundler gems
+      uses: actions/cache@v3
+      with:
+        path: vendor/bundle
+        key: ${{ runner.os }}-gems-${{ hashFiles('**/Gemfile.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-gems-
+
+    - name: Build with Jekyll (Docker) using cached gems
+      run: |
+        docker run --rm \
+          --volume="${{ github.workspace }}:/srv/jekyll" \
+          --volume="${{ github.workspace }}/vendor/bundle:/usr/local/bundle" \
+          --user $(id -u):$(id -g) \
+          jekyll/jekyll:latest \
+          bash -c "bundle install --path /usr/local/bundle && jekyll build"
+```
+
+This mounts the cached `vendor/bundle` folder into the container, so gems are reused across runs.
+
+## ✅ Summary
+
+With this `jekyll-docker.yml` workflow, you can:
+
+- Build your Jekyll site in a clean, reproducible Docker environment.
+- Optionally upload the generated site as an artifact.
+- Easily deploy to GitHub Pages or any other hosting service.
+
+Feel free to adapt the workflow to your specific needs. If you have questions about Jekyll, GitHub Actions, or anything else, just ask! 😊
